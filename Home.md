@@ -18,4 +18,4 @@ Users may provide a photo which is then oriented from EXIF. Faces are detected (
 * Hover to highlight mask palette in color wheel.
 
 ## Color Wheel (HSV)
-* Plot relative sample size from kmeans.
+* Plot ROI relative sample size from kmeans.
