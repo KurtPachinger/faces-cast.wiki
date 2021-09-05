@@ -8,8 +8,8 @@ Users may provide a photo which is then oriented from EXIF. Faces are detected (
 * Set default colors for region or id.
 
 ## Visuals
-* Hover src onionskin to view ROI, colorization, & depth(s).
-* Hover dst composite to view recolor.
+* Hover src (onionskin) to view ROI, colorization, & depth(s).
+* Hover dst (recolored composite) to interact with depth map.
 
 ## ROI layer mask
 * Set slider to magnify details.
