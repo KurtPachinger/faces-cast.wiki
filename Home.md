@@ -1,6 +1,9 @@
 Welcome to the faces-cast wiki!
 
-## presets
+# Experience
+Users may provide a photo which is then oriented from EXIF. Faces are detected (cascade) and ROI masks are colorized (kmeans, grabcut).
+
+## Presets
 * Set quality slider for speed or resolution.
 * Set default colors for region or id.
 
