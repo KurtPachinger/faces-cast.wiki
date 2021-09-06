@@ -11,7 +11,7 @@ Users may provide a photo which is then oriented from EXIF. Faces are detected (
 * Hover src (onionskin) to view ROI, colorization, & depth(s).
 * Hover dst (recolored composite) to interact with depth map.
 
-### ROI layer mask
+### ROI layer masks
 * Set slider to magnify details.
 * Hover to view mask GrabCut refinements.
 * Click to set mask colorization.
