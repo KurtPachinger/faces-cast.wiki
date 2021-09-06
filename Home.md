@@ -7,7 +7,7 @@ Users may provide a photo which is then oriented from EXIF. Faces are detected (
 * Set quality slider for speed or resolution.
 * Set default colors for region or id.
 
-### Visuals
+### Display
 * Hover src (onionskin) to view ROI, colorization, & depth(s).
 * Hover dst (recolored composite) to interact with depth map.
 
