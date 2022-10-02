@@ -83,8 +83,8 @@ Draw ROI rectangle on `sto.roi` for review.
 ### `segment` (face)
 Extract foreground mask by bisecting haarCascade face ROI.
 
-## chart()
+## chart(complete)
 Plots a d3 hsl color wheel linked to feature mask kmeans palette.
 
-## Pixi()
+## Pixi(complete)
 Links the faces' depth maps to cursor position for a parallax effect.
