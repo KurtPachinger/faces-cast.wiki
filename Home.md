@@ -71,8 +71,14 @@ The inrange duotone used in `cast.palette` may not work on a complex feature ROI
 ### `init` ()
 The sequence of instructions to create ROI masks with GrabCut. For example: `segment` extracts foreground, `palette` requires skin before lips, hair can affect the alpha overlap of eyes.
 ### `layer` (idx, name, mat)
+Append different masks from `cast.palette` inRange and `cast.pyramid` GrabCut. User can preview changes with colorize picker.
 ### `palette` (rect, lim)
+Uses `cast.diff`, inRange and `cast.pyramid` to refine feature masks.
 ### `pyramid` (rect)
+GrabCut dependency hierarchy from feature relationships creates mask for `cast.recolor`.
 ### `recolor` (mat, mask, col)
+Multiply blend Mat within mask with color.
 ### `roi_ui` (rect, color)
+Draw ROI rectangle on `sto.roi` for review.
 ### `segment` (face)
+Extract foreground by bisecting haarCascade face ROI.
