@@ -1,6 +1,3 @@
-Welcome to the faces-cast wiki!
-
-## Overview
 Users may provide a photo which is then oriented from EXIF. Faces are detected (cascade) and ROI masks are colorized (kmeans, grabcut).
 
 ### Presets
@@ -19,8 +16,6 @@ Users may provide a photo which is then oriented from EXIF. Faces are detected (
 
 ### Color Wheel (HSV)
 * Plot ROI relative sample size from kmeans.
-
-# Program
 
 ## `sto`
 ### `GC`
