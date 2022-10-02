@@ -1,4 +1,4 @@
-Users may provide a photo which is then oriented from EXIF. Faces are detected (cascade) and ROI masks are colorized (kmeans, grabcut).
+A photo with faced uses foreground extraction and segmentation to colorize and create depth mask.
 
 ### Presets
 * Set quality slider for speed or resolution.
