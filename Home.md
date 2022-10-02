@@ -24,17 +24,23 @@ Users may provide a photo which is then oriented from EXIF. Faces are detected (
 
 ## `sto`
 ### `GC`
-GrabCut values
+GrabCut mask values
 * `.BGD` -- Background
 * `.FGD` -- Foreground
 * `.PR_BGD` -- Probable Background
 * `.PR_FGD` -- Probable Foreground
-### `PYR` -- scale factor
-### `batch` -- count of complete invocations
+### `PYR`
+Scale factor for reduction in `cast.segment` and `cast.palette`.
+### `batch`
+Count of complete invocations of `cast.init`.
 ### `delete` (mat)
+Overwrite mat and resize to 1, to release memory.
 ### `mask` -- div#mask
-### `orient` (file)
-### `resize` (obj, prc, centered)
+Contains batch output with: feature masks, kmeans counts, color pickers.
+### `orient` (file) -- loadImage
+Orient and resize image file input.
+### `resize` (obj, prc, centered): obj
+Resize a Mat or Rect.
 ### `roi` -- Canvas#roi
 ### `src` -- Canvas#chromaImg
 ### `swatch` 
