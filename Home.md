@@ -35,8 +35,8 @@ Scale factor for reduction in `cast.segment` and `cast.palette`.
 Count of complete invocations of `cast.init`.
 ### `delete` (mat)
 Overwrite mat and resize to 1, to release memory.
-### `mask` -- div#mask
-Contains batch output with: feature masks, kmeans counts, color pickers.
+### `mask`
+div#mask contains batch output with: feature masks, kmeans counts, color pickers.
 ### `orient` (file) -- [loadImage](https://blueimp.github.io/JavaScript-Load-Image/)
 Orient and resize image file input.
 ### `resize` (obj, prc, centered): obj
@@ -46,10 +46,8 @@ Canvas#roi provides visual feedback to user of OpenCV feature mask ROI.
 ### `src`
 Canvas#chromaImg from `sto.orient` is the provided image.
 ### `swatch` 
-A feature ROI in `cast.palette`, such as `.bump`, `.bg`, `.eye`, `.hair`, `.iris`, `.lips`, `.skin`.
-Prefix (ex: `f0`) is index of face feature detected
-* 
-  * { `count`, `depth`, `face`, `kmeans`, `mat`, `to` }
+* Stores data from feature ROI in `cast.palette` such as `.bg`, `.eye`, `.hair`, `.iris`, `.lips`, `.skin`, and also `.bump`.
+* Properties include: `count`, `depth`, `face`, `kmeans`, `mat`, `to`.
 ### `update` (complete, loading): complete
 The origin of value `complete` determines progress: 
 * `cast.orient`: call `cast.init` 
@@ -57,7 +55,7 @@ The origin of value `complete` determines progress:
 * Abort/Complete: call `cast.composite`, `Pixi`, `chart`
 ### `updated`
 Named setTimeout reference from `sto.update`.
-### `var`: 
+### `var`
 * `.bmp` -- Mat for depth of `PIXI.filters.DisplacementFilter`
 * `.dst` -- Mat for `cast.composite` (copy of src)
 * `.hsv` -- Mat for `cast.diff` and `cast.pyramid`
@@ -65,9 +63,13 @@ Named setTimeout reference from `sto.update`.
 
 ## `cast`
 ### `absdiff` (arr)
+Multiple faces within an image are presented as eigen.
 ### `composite` (complete)
-### `diff` (rect, face)
+Background, colorized features, and depth are masked and flattened for destination.
+### `diff` (rect, face): obj
+The inrange duotone used in `cast.palette` may not work on a complex feature ROI, such as lips and hair. Diff is a manual probe of average HSV differences which paints each pixel with a weighted radius boundary. It returns a contour mask if preset criteria are satisfied, or fails to default. 
 ### `init` ()
+
 ### `layer` (idx, name, mat)
 ### `palette` (rect, lim)
 ### `pyramid` (rect)
