@@ -24,7 +24,7 @@ Users may provide a photo which is then oriented from EXIF. Faces are detected (
 
 ## `sto`
 ### `GC`
-GrabCut mask values
+GrabCut mask values:
 * `.BGD` -- Background
 * `.FGD` -- Foreground
 * `.PR_BGD` -- Probable Background
@@ -41,20 +41,22 @@ Contains batch output with: feature masks, kmeans counts, color pickers.
 Orient and resize image file input.
 ### `resize` (obj, prc, centered): obj
 Resize a Mat or Rect.
-### `roi` -- Canvas#roi
-### `src` -- Canvas#chromaImg from `sto.orient`
+### `roi`
+Canvas#roi provides visual feedback to user of OpenCV feature mask ROI.
+### `src`
+Canvas#chromaImg from `sto.orient` is the provided image.
 ### `swatch` 
+A feature ROI in `cast.palette`, such as `.bump`, `.bg`, `.eye`, `.hair`, `.iris`, `.lips`, `.skin`.
 Prefix (ex: `f0`) is index of face feature detected
-* `.bump`, `.bg`, `.eye`, `.hair`, `.iris`, `.lips`, `.skin`
+* 
   * { `count`, `depth`, `face`, `kmeans`, `mat`, `to` }
 ### `update` (complete, loading): complete
-Depending upon the progress of `complete`: 
-* Call `cast.init` 
-* Display `sto.updated` progress in UI
-* Abort
-* Call `cast.composite` and `Pixi` and `chart`
+The origin of value `complete` determines progress: 
+* `cast.orient`: call `cast.init` 
+* `cast.segment` and `cast.palette`: update UI progress from `sto.updated`
+* Abort/Complete: call `cast.composite`, `Pixi`, `chart`
 ### `updated`
-setTimeout reference from `sto.update`
+Named setTimeout reference from `sto.update`.
 ### `var`: 
 * `.bmp` -- Mat for depth of `PIXI.filters.DisplacementFilter`
 * `.dst` -- Mat for `cast.composite` (copy of src)
