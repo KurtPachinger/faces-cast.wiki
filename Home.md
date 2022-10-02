@@ -69,7 +69,7 @@ Background, colorized features, and depth are masked and flattened for destinati
 ### `diff` (rect, face): obj
 The inrange duotone used in `cast.palette` may not work on a complex feature ROI, such as lips and hair. Diff is a manual probe of average HSV differences which paints each pixel with a weighted radius boundary. It returns a contour mask if preset criteria are satisfied, or fails to default. 
 ### `init` ()
-
+The sequence of instructions to create ROI masks with GrabCut. For example: `segment` extracts foreground, `palette` requires skin before lips, hair can affect the alpha overlap of eyes.
 ### `layer` (idx, name, mat)
 ### `palette` (rect, lim)
 ### `pyramid` (rect)
