@@ -37,23 +37,29 @@ Count of complete invocations of `cast.init`.
 Overwrite mat and resize to 1, to release memory.
 ### `mask` -- div#mask
 Contains batch output with: feature masks, kmeans counts, color pickers.
-### `orient` (file) -- loadImage
+### `orient` (file) -- [loadImage](https://blueimp.github.io/JavaScript-Load-Image/)
 Orient and resize image file input.
 ### `resize` (obj, prc, centered): obj
 Resize a Mat or Rect.
 ### `roi` -- Canvas#roi
-### `src` -- Canvas#chromaImg
+### `src` -- Canvas#chromaImg from `sto.orient`
 ### `swatch` 
 Prefix (ex: `f0`) is index of face feature detected
 * `.bump`, `.bg`, `.eye`, `.hair`, `.iris`, `.lips`, `.skin`
   * { `count`, `depth`, `face`, `kmeans`, `mat`, `to` }
-### `update` (complete, loading)
+### `update` (complete, loading): complete
+Depending upon the progress of `complete`: 
+* Call `cast.init` 
+* Display `sto.updated` progress in UI
+* Abort
+* Call `cast.composite` and `Pixi` and `chart`
 ### `updated`
+setTimeout reference from `sto.update`
 ### `var`: 
-* `.bmp` -- Mat 
-* `.dst` -- Mat 
-* `.hsv` -- Mat 
-* `.src` -- Mat 
+* `.bmp` -- Mat for depth of `PIXI.filters.DisplacementFilter`
+* `.dst` -- Mat for `cast.composite` (copy of src)
+* `.hsv` -- Mat for `cast.diff` and `cast.pyramid`
+* `.src` -- Mat from `cast.init` from #chromaImg (responsive)
 
 ## `cast`
 ### `absdiff` (arr)
