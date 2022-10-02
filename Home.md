@@ -1,4 +1,4 @@
-A photo with faces uses foreground extraction and segmentation to colorize and create depth mask.
+A photo with faces uses foreground extraction and feature segmentation to output: recolorized and depth.
 
 ### Presets
 * Set quality slider for speed or resolution.
