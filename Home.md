@@ -37,8 +37,8 @@ Count of complete invocations of `cast.init`.
 Overwrite mat and resize to 1, to release memory.
 ### `mask`
 div#mask contains batch output with: feature masks, kmeans counts, color pickers.
-### `orient` (file) -- [loadImage](https://blueimp.github.io/JavaScript-Load-Image/)
-Orient and resize image file input.
+### `orient` (file)
+Orient and resize image file input with [loadImage](https://blueimp.github.io/JavaScript-Load-Image/).
 ### `resize` (obj, prc, centered): obj
 Resize a Mat or Rect.
 ### `roi`
@@ -68,7 +68,7 @@ Multiple faces within an image are presented as eigen.
 Background, colorized features, and depth are masked and flattened for destination.
 ### `diff` (rect, face): obj
 The inrange duotone used in `cast.palette` may not work on a complex feature ROI, such as lips and hair. Diff is a manual probe of average HSV differences which paints each pixel with a weighted radius boundary. It returns a contour mask if preset criteria are satisfied, or fails to default. 
-### `init` ()
+### `init`
 The sequence of instructions to create ROI masks with GrabCut. For example: `segment` extracts foreground, `palette` requires skin before lips, hair can affect the alpha overlap of eyes.
 ### `layer` (idx, name, mat)
 Append different masks from `cast.palette` inRange and `cast.pyramid` GrabCut. User can preview changes with colorize picker.
@@ -77,8 +77,8 @@ Uses `cast.diff`, inRange and `cast.pyramid` to refine feature masks.
 ### `pyramid` (rect)
 GrabCut dependency hierarchy from feature relationships creates mask for `cast.recolor`.
 ### `recolor` (mat, mask, col)
-Multiply blend Mat within mask with color.
+Multiply blend Mat within mask with color. The Canvas `sto.var.dst` is binary and flattened, so alternatively a Canvas#color contains regions of solid color.
 ### `roi_ui` (rect, color)
 Draw ROI rectangle on `sto.roi` for review.
 ### `segment` (face)
-Extract foreground by bisecting haarCascade face ROI.
+Extract foreground mask by bisecting haarCascade face ROI.
